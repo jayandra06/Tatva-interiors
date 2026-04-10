@@ -71,9 +71,9 @@ export default function PortfolioSection() {
         </div>
 
         <div className="text-center mt-12">
-          <button className="px-8 py-3 border-2 border-emerald-600 text-emerald-600 rounded-lg font-semibold hover:bg-emerald-600 hover:text-white transition-all">
-            View More Projects
-          </button>
+          <a href="/portfolio" className="inline-block px-8 py-3 border-2 border-emerald-600 text-emerald-600 rounded-lg font-semibold hover:bg-emerald-600 hover:text-white transition-all">
+            View All Projects
+          </a>
         </div>
       </div>
     </section>

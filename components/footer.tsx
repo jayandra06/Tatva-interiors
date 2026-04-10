@@ -20,7 +20,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-emerald-300 text-sm">
-              Premium interior design solutions by Srinivasa Interiors & Furniture
+              Premium interior design solutions by Srinivasa Furniture and Interiors
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export default function Footer() {
         <div className="border-t border-emerald-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm text-emerald-300">
-              © 2024 Tatva Interiors. All rights reserved. By Srinivasa Interiors & Furniture
+              © 2024 Tatva Interiors. All rights reserved. By Srinivasa Furniture and Interiors
             </p>
             <div className="flex gap-6 mt-4 md:mt-0 text-sm">
               <Link href="#" className="hover:text-emerald-400 transition-colors">Privacy Policy</Link>
@@ -74,7 +74,7 @@ export default function Footer() {
         {/* Company Info */}
         <div className="mt-8 pt-8 border-t border-emerald-800">
           <p className="text-xs text-emerald-300 text-center">
-            Founded by Mr. Raj Sekhar (B.Tech, Diploma in Interiors)<br />
+            Founded by Mr. Rajashekar<br />
             Specialized in Modular Kitchens, Custom Bedrooms, Garden Landscaping, Swimming Pools & Advanced Home Interior Solutions
           </p>
         </div>

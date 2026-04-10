@@ -3,9 +3,11 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
+import ContactModal from './contact-modal'
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
     <header className="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100">
@@ -24,10 +26,13 @@ export default function Navigation() {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
             <Link href="#services" className="text-emerald-900 hover:text-emerald-600 transition-colors">Services</Link>
-            <Link href="#portfolio" className="text-emerald-900 hover:text-emerald-600 transition-colors">Portfolio</Link>
+            <Link href="/portfolio" className="text-emerald-900 hover:text-emerald-600 transition-colors">Portfolio</Link>
             <Link href="#quote" className="text-emerald-900 hover:text-emerald-600 transition-colors">Get Quote</Link>
             <Link href="#testimonials" className="text-emerald-900 hover:text-emerald-600 transition-colors">Testimonials</Link>
-            <button className="px-6 py-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-lg hover:shadow-lg transition-all hover:scale-105">
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="px-6 py-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-lg hover:shadow-lg transition-all hover:scale-105"
+            >
               Contact Us
             </button>
           </div>
@@ -45,13 +50,23 @@ export default function Navigation() {
         {isOpen && (
           <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-emerald-100 py-4 px-4 space-y-3 animate-in fade-in-0 slide-in-from-top-2">
             <Link href="#services" className="block text-emerald-900 hover:text-emerald-600 py-2">Services</Link>
-            <Link href="#portfolio" className="block text-emerald-900 hover:text-emerald-600 py-2">Portfolio</Link>
+            <Link href="/portfolio" className="block text-emerald-900 hover:text-emerald-600 py-2">Portfolio</Link>
             <Link href="#quote" className="block text-emerald-900 hover:text-emerald-600 py-2">Get Quote</Link>
             <Link href="#testimonials" className="block text-emerald-900 hover:text-emerald-600 py-2">Testimonials</Link>
-            <button className="w-full px-6 py-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-lg">Contact Us</button>
+            <button 
+              onClick={() => {
+                setIsModalOpen(true)
+                setIsOpen(false)
+              }}
+              className="w-full px-6 py-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-lg"
+            >
+              Contact Us
+            </button>
           </div>
         )}
       </nav>
+
+      <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </header>
   )
 }

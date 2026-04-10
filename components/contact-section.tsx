@@ -1,8 +1,12 @@
 'use client'
 
+import { useState } from 'react'
 import { Mail, Phone, MapPin, Clock } from 'lucide-react'
+import ContactModal from './contact-modal'
 
 export default function ContactSection() {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
   return (
     <section id="contact" className="py-20 bg-gradient-to-b from-emerald-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,7 +40,7 @@ export default function ContactSection() {
                 <div>
                   <p className="font-semibold text-emerald-950">Address</p>
                   <p className="text-emerald-700">
-                    Srinivasa Interiors & Furniture<br />
+                    Srinivasa Furniture and Interiors<br />
                     123 Design Street, City Center<br />
                     Major City, State 12345
                   </p>
@@ -56,43 +60,21 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right - Quick Contact Form */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 border border-emerald-100">
-            <h3 className="text-2xl font-bold text-emerald-950 mb-6">Quick Inquiry</h3>
-            <form className="space-y-4">
-              <div>
-                <label className="block text-emerald-950 font-semibold mb-2">Name</label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-2 border border-emerald-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
-                  placeholder="Your Name"
-                />
-              </div>
-
-              <div>
-                <label className="block text-emerald-950 font-semibold mb-2">Email</label>
-                <input
-                  type="email"
-                  className="w-full px-4 py-2 border border-emerald-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              <div>
-                <label className="block text-emerald-950 font-semibold mb-2">Message</label>
-                <textarea
-                  className="w-full px-4 py-2 border border-emerald-200 rounded-lg focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 h-24 resize-none"
-                  placeholder="Your message..."
-                />
-              </div>
-
-              <button className="w-full py-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-lg hover:shadow-lg transition-all">
-                Send Message
-              </button>
-            </form>
+          {/* Right - Contact Button */}
+          <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl shadow-xl p-8 border border-emerald-100 flex flex-col items-center justify-center">
+            <h3 className="text-2xl font-bold text-emerald-950 mb-4 text-center">Contact Us Now</h3>
+            <p className="text-emerald-700/70 text-center mb-8">Click below to send us a message and we&apos;ll get back to you shortly.</p>
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="px-8 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-lg hover:shadow-lg transition-all"
+            >
+              Open Contact Form
+            </button>
           </div>
         </div>
       </div>
+
+      <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   )
 }
