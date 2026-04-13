@@ -70,18 +70,7 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
     setSubmitMessage('')
 
     try {
-      // Get your form ID from https://formspree.io
-      // 1. Sign up at formspree.io
-      // 2. Create a new form for quotes
-      // 3. Copy your form ID (looks like: f/xxxxx)
-      // 4. Replace 'YOUR_QUOTE_FORM_ID' below with your actual form ID
-      const FORMSPREE_FORM_ID = 'YOUR_QUOTE_FORM_ID'
-      
-      if (FORMSPREE_FORM_ID === 'YOUR_QUOTE_FORM_ID') {
-        setSubmitMessage('⚠️ Please set up your Formspree form ID. Edit quote-modal.tsx and replace YOUR_QUOTE_FORM_ID with your actual form ID from formspree.io')
-        setIsSubmitting(false)
-        return
-      }
+      const FORMSPREE_FORM_ID = 'xyklyknn'
 
       const form = e.currentTarget
       const formDataObj = new FormData(form)

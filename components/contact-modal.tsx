@@ -30,18 +30,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     setSubmitMessage('')
 
     try {
-      // Get your form ID from https://formspree.io
-      // 1. Sign up at formspree.io
-      // 2. Create a new form
-      // 3. Copy your form ID (looks like: f/xxxxx)
-      // 4. Replace 'YOUR_CONTACT_FORM_ID' below with your actual form ID
-      const FORMSPREE_FORM_ID = 'YOUR_CONTACT_FORM_ID'
-      
-      if (FORMSPREE_FORM_ID === 'YOUR_CONTACT_FORM_ID') {
-        setSubmitMessage('⚠️ Please set up your Formspree form ID first. Check the contact-modal.tsx file.')
-        setIsSubmitting(false)
-        return
-      }
+      const FORMSPREE_FORM_ID = 'xgoreonq'
 
       const response = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
         method: 'POST',
