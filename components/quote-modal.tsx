@@ -120,14 +120,8 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
         setSubmitMessage('❌ Error submitting form. Please try again.')
       }
     } catch (error) {
-      setSubmitMessage('❌ Error submitting form. Please check your internet connection.')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-    } catch (error) {
       console.log('[v0] Error:', error)
-      setSubmitMessage('Error submitting form. Please try again.')
+      setSubmitMessage('❌ Error submitting form. Please check your internet connection.')
     } finally {
       setIsSubmitting(false)
     }
