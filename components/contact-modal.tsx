@@ -21,11 +21,48 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitMessage, setSubmitMessage] = useState('')
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Contact form submitted:', formData)
-    setFormData({ name: '', email: '', phone: '', remarks: '' })
-    onClose()
+    setIsSubmitting(true)
+    setSubmitMessage('')
+
+    try {
+      // Get your form ID from https://formspree.io
+      // 1. Sign up at formspree.io
+      // 2. Create a new form
+      // 3. Copy your form ID (looks like: f/xxxxx)
+      // 4. Replace 'YOUR_CONTACT_FORM_ID' below with your actual form ID
+      const FORMSPREE_FORM_ID = 'YOUR_CONTACT_FORM_ID'
+      
+      if (FORMSPREE_FORM_ID === 'YOUR_CONTACT_FORM_ID') {
+        setSubmitMessage('⚠️ Please set up your Formspree form ID first. Check the contact-modal.tsx file.')
+        setIsSubmitting(false)
+        return
+      }
+
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      })
+
+      if (response.ok) {
+        setSubmitMessage('✅ Message sent successfully! We will get back to you soon.')
+        setFormData({ name: '', email: '', phone: '', remarks: '' })
+        setTimeout(() => onClose(), 2000)
+      } else {
+        setSubmitMessage('❌ Error sending message. Please try again.')
+      }
+    } catch (error) {
+      setSubmitMessage('❌ Error sending message. Please check your internet connection.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   if (!isOpen) return null

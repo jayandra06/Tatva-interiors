@@ -67,8 +67,22 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitMessage('')
 
     try {
+      // Get your form ID from https://formspree.io
+      // 1. Sign up at formspree.io
+      // 2. Create a new form for quotes
+      // 3. Copy your form ID (looks like: f/xxxxx)
+      // 4. Replace 'YOUR_QUOTE_FORM_ID' below with your actual form ID
+      const FORMSPREE_FORM_ID = 'YOUR_QUOTE_FORM_ID'
+      
+      if (FORMSPREE_FORM_ID === 'YOUR_QUOTE_FORM_ID') {
+        setSubmitMessage('⚠️ Please set up your Formspree form ID. Edit quote-modal.tsx and replace YOUR_QUOTE_FORM_ID with your actual form ID from formspree.io')
+        setIsSubmitting(false)
+        return
+      }
+
       const form = e.currentTarget
       const formDataObj = new FormData(form)
       
@@ -76,7 +90,7 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
       formDataObj.append('selectedServices', formData.selectedServices.join(', '))
       
       // Submit to Formspree
-      const response = await fetch('https://formspree.io/f/mgvwdnld', {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
         method: 'POST',
         body: formDataObj,
         headers: {
@@ -85,7 +99,7 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
       })
 
       if (response.ok) {
-        setSubmitMessage('Quote request submitted successfully! We will contact you soon.')
+        setSubmitMessage('✅ Quote request submitted successfully! We will contact you soon.')
         setFormData({
           name: '',
           email: '',
@@ -103,8 +117,14 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
           setSubmitMessage('')
         }, 2000)
       } else {
-        setSubmitMessage('Error submitting form. Please try again.')
+        setSubmitMessage('❌ Error submitting form. Please try again.')
       }
+    } catch (error) {
+      setSubmitMessage('❌ Error submitting form. Please check your internet connection.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
     } catch (error) {
       console.log('[v0] Error:', error)
       setSubmitMessage('Error submitting form. Please try again.')
