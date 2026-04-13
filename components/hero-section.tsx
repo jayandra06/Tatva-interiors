@@ -1,9 +1,12 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import { ChevronRight, Sparkles } from 'lucide-react'
+import QuoteModal from './quote-modal'
 
 export default function HeroSection() {
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false)
   return (
     <section className="min-h-screen pt-20 bg-gradient-to-b from-emerald-50 via-white to-white relative overflow-hidden">
       {/* Animated background elements */}
@@ -28,12 +31,15 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <button className="px-8 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-lg font-semibold hover:shadow-2xl transition-all hover:scale-105 flex items-center justify-center gap-2">
+              <button 
+                onClick={() => setIsQuoteModalOpen(true)}
+                className="px-8 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-lg font-semibold hover:shadow-2xl transition-all hover:scale-105 flex items-center justify-center gap-2"
+              >
                 Get Your Quote <ChevronRight size={20} />
               </button>
-              <button className="px-8 py-3 border-2 border-emerald-600 text-emerald-600 rounded-lg font-semibold hover:bg-emerald-50 transition-all">
+              <a href="/portfolio" className="px-8 py-3 border-2 border-emerald-600 text-emerald-600 rounded-lg font-semibold hover:bg-emerald-50 transition-all flex items-center justify-center">
                 View Portfolio
-              </button>
+              </a>
             </div>
 
             <div className="flex gap-8 pt-8">
@@ -66,6 +72,8 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+
+      <QuoteModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
     </section>
   )
 }
